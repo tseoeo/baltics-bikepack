@@ -2,7 +2,7 @@
    Day colors are progressive shades of each route's accent
    so the map polylines telegraph progress visually. */
 
-window.ROUTE_ORDER = ['A', 'B1', 'B2', 'C'];
+window.ROUTE_ORDER = ['A', 'B1', 'B2', 'C1', 'C2'];
 
 window.ROUTES = {
 
@@ -500,17 +500,17 @@ window.ROUTES = {
     ]
   },
 
-  /* ───────────────── OPTION C ───────────────── */
-  C: {
-    id: 'C',
-    short: 'C',
-    title: 'Three-Country Sampler (Train-Assisted)',
-    tabLabel: 'Three-Country Sampler',
-    subtitle: 'Cherry-pick the best riding in each country and use rail to skip the dull bits — 7 days',
+  /* ───────────────── OPTION C1 ───────────────── */
+  C1: {
+    id: 'C1',
+    short: 'C1',
+    title: 'Three-Country Capital Sampler',
+    tabLabel: 'Capital Sampler',
+    subtitle: 'Cherry-pick the best riding in each country, with train hops between capitals — 7 days',
     accent: '#2c4a2c',
     dayColors: ['#1c3a1c', '#244524', '#2c4a2c', '#3a5e3a', '#487348', '#5a8a5a', '#6f9f6f'],
     summary:
-      'Uses the new coordinated Vilnius → Riga → Tallinn rail service (launched Dec 2024) to skip the mediocre connecting sections. You ride only A-tier segments. Trade-off: less continuous bikepacking, more cycling holiday — but every km is worth it.',
+      'Cherry-picks only the best riding in each country, using the new Vilnius → Riga → Tallinn rail connection (launched Dec 2024) to skip the mediocre connecting sections. You ride only A-tier segments. More city time, less saddle time. Trade-off: less continuous bikepacking, more cycling holiday.',
     stats: {
       distance: '~250–300 km cycling',
       days: '7 days',
@@ -658,6 +658,191 @@ window.ROUTES = {
           { lat: 59.4370, lng: 24.7536, name: 'Tallinn', sub: 'Sleep · finish', type: 'sleep' }
         ],
         coords: [[59.5700, 25.8500], [59.6050, 25.9133], [59.3464, 26.3549], [59.4370, 24.7536]]
+      }
+    ]
+  },
+
+  /* ───────────────── OPTION C2 ───────────────── */
+  C2: {
+    id: 'C2',
+    short: 'C2',
+    title: 'Three-Country Coastal Rider',
+    tabLabel: 'Coastal Rider',
+    subtitle: 'Two days on each country\'s best coast. Trains only to skip the dull connectors — 8 days',
+    accent: '#6f7e3a',
+    dayColors: ['#3a4514', '#4d5b1f', '#5d6d2b', '#6f7e3a', '#83924e', '#97a566', '#aab97f', '#bdcb98'],
+    summary:
+      'The riding-heavy sampler. Instead of hopping between capitals, you spend two days on the best segment of each country\'s coast and use trains only to skip the dull connecting sections. ~100 km more riding than C1, two full days on the best Latvian coastal stretch, and a deeper dose of Lahemaa. Less time in capitals, more time on the road.',
+    stats: {
+      distance: '~350–400 km cycling',
+      days: '8 days',
+      countries: 'Lithuania → Latvia → Estonia',
+      surface: 'Bike paths LT · asphalt + gravel LV · paved quiet roads EE',
+      tires: '35–40 mm',
+      flatness: 'Flat to gently rolling'
+    },
+    logistics: [
+      ['Fly into', 'Klaipėda (seasonal Palanga airport) or Vilnius (VNO) + train to Klaipėda'],
+      ['Fly out of', 'Tallinn (TLL)'],
+      ['Bike rental', 'Klaipėda pickup (BBTravel.lt), Tallinn drop-off. Cross-border one-way supported. Or City Bike network.'],
+      ['Trains/buses', 'Klaipėda → Liepāja (bus, Day 3) · Kuldīga → Riga (bus, Day 5) · Riga → Tallinn (train, Day 5) · Rakvere → Tallinn (train, Day 8)'],
+      ['Long travel day', 'Day 5: bus + train, ~8 h. Plan an early Kuldīga departure.'],
+      ['Critical', 'Same bike-on-train rules as C1. Book all bike spots the moment booking opens.'],
+      ['Must-book', 'Nida (months ahead) · Pāvilosta and Kuldīga (limited rooms — 4+ weeks ahead) · Lahemaa manors (weeks ahead)'],
+      ['Vs C1', '~100 km more riding · 2 days on the best Latvian coast · deeper into Lahemaa · less time in capitals']
+    ],
+    mapCenter: [57.5, 23.5],
+    mapZoom: 6,
+    days: [
+      {
+        n: 1,
+        title: 'Klaipėda → Curonian Spit → Nida',
+        from: 'Klaipėda',
+        to: 'Nida',
+        km: 50,
+        surface: '100% separated asphalt bike path',
+        elevation: 'Flat (~155 m total)',
+        sleep: 'Nida — book months ahead for August',
+        poi: ['Smiltynė ferry crossing', 'Juodkrantė Hill of Witches', 'Grey Heron & Cormorant Colony', 'Pine forest', 'Sand dunes'],
+        notes: [
+          'Klaipėda ↔ Smiltynė ferry every 30 min, 7 min crossing, ~€1.70 round trip. <strong>Bikes ride free.</strong>',
+          'Path ends at the Russian (Kaliningrad) border — do not attempt to cross.'
+        ],
+        markers: [
+          { lat: 55.7033, lng: 21.1443, name: 'Klaipėda', sub: 'Start · ferry to Smiltynė', type: 'start' },
+          { lat: 55.7167, lng: 21.1000, name: 'Smiltynė ferry', sub: 'Bikes free, every 30 min', type: 'ferry' },
+          { lat: 55.5353, lng: 21.1178, name: 'Juodkrantė', sub: 'Hill of Witches · Heron Colony', type: 'poi' },
+          { lat: 55.3028, lng: 21.0081, name: 'Nida', sub: 'Sleep · book months ahead', type: 'sleep' }
+        ],
+        coords: [[55.7033, 21.1443], [55.7167, 21.1000], [55.5353, 21.1178], [55.3028, 21.0081]]
+      },
+      {
+        n: 2,
+        title: 'Nida → Klaipėda + Palanga',
+        from: 'Nida',
+        to: 'Palanga',
+        km: 50,
+        surface: 'Spit bike path + coastal path to Palanga',
+        elevation: 'Flat',
+        sleep: 'Palanga or Klaipėda',
+        poi: ['Parnidis Dune sunrise', 'Thomas Mann House', 'Nida Amber Gallery', 'Palanga Pier (470 m)', 'Palanga Amber Museum', 'Birutė Park'],
+        notes: ['Alternative: take the speed boat from Nida back to Klaipėda (~2 h), then ride Klaipėda → Palanga (~30 km).'],
+        markers: [
+          { lat: 55.3028, lng: 21.0081, name: 'Nida', sub: 'Start · Parnidis Dune', type: 'start' },
+          { lat: 55.7033, lng: 21.1443, name: 'Klaipėda', sub: 'Mid-day waypoint · ferry crossing', type: 'ferry' },
+          { lat: 55.9175, lng: 21.0686, name: 'Palanga', sub: 'Sleep · resort town', type: 'sleep' }
+        ],
+        coords: [[55.3028, 21.0081], [55.7033, 21.1443], [55.9175, 21.0686]]
+      },
+      {
+        n: 3,
+        title: 'Train/bus to Liepāja → Pāvilosta',
+        from: 'Liepāja',
+        to: 'Pāvilosta',
+        km: 56,
+        surface: 'Mostly good asphalt along the Latvian coast (unexpectedly well-paved)',
+        elevation: 'Flat',
+        sleep: 'Pāvilosta — Vēju Paradīze, Pāvilosta Hotel, coastal cabins',
+        poi: ['Liepāja Beach (Blue Flag)', 'Karosta Prison (quick visit before riding out)', 'Akmensrags Lighthouse', 'Wild Latvian coastline'],
+        notes: ['Klaipėda or Palanga → Liepāja by bus (~3–4 h) — no direct train. Pre-book LuxExpress bike spot (3 cap per departure).'],
+        markers: [
+          { lat: 55.9175, lng: 21.0686, name: 'Palanga', sub: 'Bus departure', type: 'transport' },
+          { lat: 56.5047, lng: 21.0109, name: 'Liepāja', sub: 'Bus arrival · ride start', type: 'transport' },
+          { lat: 56.6833, lng: 21.1333, name: 'Vērgale', sub: 'Coastal village', type: 'poi' },
+          { lat: 56.8891, lng: 21.1794, name: 'Pāvilosta', sub: 'Sleep · fishing village', type: 'sleep' }
+        ],
+        coords: [[56.5047, 21.0109], [56.6833, 21.1333], [56.8891, 21.1794]]
+      },
+      {
+        n: 4,
+        title: 'Pāvilosta → Kuldīga',
+        from: 'Pāvilosta',
+        to: 'Kuldīga',
+        km: 60,
+        surface: 'Asphalt transitioning to gravel on the Kuldīga approach',
+        elevation: 'Gentle',
+        sleep: 'Kuldīga — Hotel Kursa, Metropole, Jēkaba Sēta',
+        poi: ['Jūrkalne Bluff (dramatic coastal cliff)', 'Ventas Rumba (widest waterfall in Europe, 249 m)', 'Kuldīga Old Town (red brick)', 'Historic bridge'],
+        notes: ['Tire choice matters today — 35–40 mm minimum.'],
+        markers: [
+          { lat: 56.8891, lng: 21.1794, name: 'Pāvilosta', sub: 'Start', type: 'start' },
+          { lat: 56.9917, lng: 21.3722, name: 'Jūrkalne', sub: 'Coastal bluff', type: 'poi' },
+          { lat: 56.9677, lng: 21.9681, name: 'Kuldīga', sub: 'Sleep · Ventas Rumba', type: 'sleep' }
+        ],
+        coords: [[56.8891, 21.1794], [56.9917, 21.3722], [56.9677, 21.9681]]
+      },
+      {
+        n: 5,
+        title: 'Kuldīga morning ride + bus & train to Tallinn',
+        from: 'Kuldīga',
+        to: 'Tallinn',
+        km: '15–20 + bus & train',
+        surface: 'Mixed urban + transport',
+        elevation: 'Flat',
+        sleep: 'Tallinn (or Pärnu if doing the Saaremaa variant)',
+        poi: ['Vimba salmon jumping the Ventas Rumba waterfall (unique Baltic tradition)', 'Evening arrival in Tallinn Old Town'],
+        notes: ['Long travel day (~8 h total). Kuldīga → Riga by bus (~3 h), then train Riga → Tallinn (~4.5 h, ~€30.50). Leave morning, arrive evening.'],
+        markers: [
+          { lat: 56.9677, lng: 21.9681, name: 'Kuldīga', sub: 'Start · morning ride · then bus', type: 'transport' },
+          { lat: 56.9496, lng: 24.1052, name: 'Riga', sub: 'Bus → train transfer', type: 'transport' },
+          { lat: 59.4370, lng: 24.7536, name: 'Tallinn', sub: 'Sleep · evening arrival', type: 'sleep' }
+        ],
+        coords: [[56.9677, 21.9681], [56.9496, 24.1052], [59.4370, 24.7536]]
+      },
+      {
+        n: 6,
+        title: 'Tallinn → Lahemaa National Park',
+        from: 'Tallinn',
+        to: 'Palmse / Lahemaa',
+        km: 55,
+        surface: 'Paved roads + some forest gravel trails',
+        elevation: 'Flat to gently rolling',
+        sleep: 'Lahemaa — Vihula Manor, Sagadi Manor Hotel, Palmse area guesthouses',
+        poi: ['Palmse Manor (18th-century estate, beautifully restored)', 'Sagadi Manor', 'Altja fishing village', 'Viru Bog boardwalk', 'Coastal erratic boulders'],
+        notes: [],
+        markers: [
+          { lat: 59.4370, lng: 24.7536, name: 'Tallinn', sub: 'Start', type: 'start' },
+          { lat: 59.5000, lng: 24.8500, name: 'Viimsi', sub: 'Coastal suburb', type: 'poi' },
+          { lat: 59.5100, lng: 25.9400, name: 'Palmse / Lahemaa', sub: 'Sleep · manor hotels', type: 'sleep' }
+        ],
+        coords: [[59.4370, 24.7536], [59.5000, 24.8500], [59.5100, 25.9400]]
+      },
+      {
+        n: 7,
+        title: 'Lahemaa coastal loop',
+        from: 'Lahemaa',
+        to: 'Võsu',
+        km: 50,
+        surface: 'Paved + forest trails',
+        elevation: 'Gentle',
+        sleep: 'Lahemaa (second night) or Võsu',
+        poi: ['Käsmu "Captain\'s Village" and boulder beach', 'Oandu old-growth forest trail', 'Beaver Trail', 'Vergi harbour'],
+        notes: ['Two-night Lahemaa stay lets you ride loops without packing up.'],
+        markers: [
+          { lat: 59.5100, lng: 25.9400, name: 'Lahemaa / Palmse', sub: 'Start', type: 'start' },
+          { lat: 59.6050, lng: 25.9133, name: 'Käsmu', sub: 'Captain\'s Village · boulder beach', type: 'poi' },
+          { lat: 59.5850, lng: 26.0500, name: 'Vergi', sub: 'Harbour', type: 'poi' },
+          { lat: 59.5750, lng: 25.9600, name: 'Võsu', sub: 'Sleep', type: 'sleep' }
+        ],
+        coords: [[59.5100, 25.9400], [59.6050, 25.9133], [59.5850, 26.0500], [59.5750, 25.9600]]
+      },
+      {
+        n: 8,
+        title: 'Võsu → Rakvere → Train to Tallinn',
+        from: 'Võsu',
+        to: 'Tallinn',
+        km: '40 + train',
+        surface: 'Paved',
+        elevation: 'Flat',
+        sleep: 'Tallinn (final night)',
+        poi: ['Rakvere Castle (medieval fortress with interactive museum)', 'Tallinn Old Town', 'Telliskivi Creative City', 'Kadriorg Park'],
+        notes: ['Elron Rakvere → Tallinn (~1.5 h). Bikes <strong>FREE Apr–Oct</strong> on electric trains.'],
+        markers: [
+          { lat: 59.5750, lng: 25.9600, name: 'Võsu', sub: 'Start', type: 'start' },
+          { lat: 59.3464, lng: 26.3549, name: 'Rakvere', sub: 'Castle · train to Tallinn', type: 'transport' },
+          { lat: 59.4370, lng: 24.7536, name: 'Tallinn', sub: 'Sleep · finish', type: 'sleep' }
+        ],
+        coords: [[59.5750, 25.9600], [59.3464, 26.3549], [59.4370, 24.7536]]
       }
     ]
   }

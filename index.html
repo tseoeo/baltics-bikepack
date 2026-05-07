@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baltic Bikepacking — Lithuania, Latvia, Estonia</title>
+  <meta name="description" content="Four bikepacking routes across the Baltic states for an August group trip — flat terrain, mixed surfaces, no camping gear required." />
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">⛰</span>
+      <div class="brand-text">
+        <h1>Baltic Bikepacking</h1>
+        <p>Lithuania &middot; Latvia &middot; Estonia &nbsp;|&nbsp; group trip · August · flat terrain · no camping gear</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="route-tabs" role="tablist" aria-label="Route options">
+  <div class="tabs-inner" id="routeTabs"></div>
+</nav>
+
+<main id="main" class="container">
+  <section id="route-section" aria-live="polite">
+    <!-- Route content rendered here -->
+  </section>
+
+  <section class="shared-panel" id="sharedPanel" aria-labelledby="sharedHeading">
+    <h2 id="sharedHeading">Trip Essentials &mdash; applies to every route</h2>
+
+    <div class="shared-grid">
+      <article class="shared-card">
+        <h3><span class="ico" aria-hidden="true">☀️</span> August conditions</h3>
+        <ul>
+          <li><strong>Temperature:</strong> 17–22 °C day, 10–14 °C night. Spikes to 28 °C uncommon.</li>
+          <li><strong>Rain:</strong> ~10–13 wet days in 31. Pack waterproofs.</li>
+          <li><strong>Wind:</strong> Persistent SW–NW on coast. North-bound = tailwind.</li>
+          <li><strong>Daylight:</strong> 14–15 usable hours (~05:30 → ~21:30).</li>
+          <li><strong>Mosquitoes:</strong> Manageable on coast/islands. Bad in inland forests/bogs. Carry DEET or picaridin.</li>
+          <li><strong>Sea:</strong> Warmest of the year — swimmable.</li>
+        </ul>
+      </article>
+
+      <article class="shared-card">
+        <h3><span class="ico" aria-hidden="true">🛏</span> No-tent rule</h3>
+        <p>Riders carry no tent or sleeping bag. Every overnight needs infrastructure:</p>
+        <ul>
+          <li>Hotels and guesthouses (primary — every town)</li>
+          <li>Campground cabins / glamping (secondary — variable)</li>
+          <li>Tourism farms (Estonia specialty)</li>
+          <li>RMK forest cabins (Estonia, fallback only — bedding not guaranteed)</li>
+        </ul>
+        <p class="warn"><strong>Confirm "cabin" or "room" when booking</strong> &mdash; "camping" usually means bring-your-own-tent.</p>
+      </article>
+
+      <article class="shared-card">
+        <h3><span class="ico" aria-hidden="true">🚴</span> Bike rental network</h3>
+        <table class="mini-table">
+          <thead><tr><th>Operator</th><th>Base</th><th>One-way</th></tr></thead>
+          <tbody>
+            <tr><td>Bike Baltic</td><td>Vilnius</td><td>Klaipėda · Riga · Tallinn</td></tr>
+            <tr><td>City Bike</td><td>Tallinn</td><td>Pärnu · Kuressaare · Riga · Vilnius · Klaipėda</td></tr>
+            <tr><td>Baltic Bike Travel</td><td>Klaipėda</td><td>LT / LV / EE</td></tr>
+            <tr><td>Bike Vilnius</td><td>Vilnius</td><td>Network</td></tr>
+          </tbody>
+        </table>
+        <p class="meta">One-way fees: Tallinn ↔ Vilnius €55 (€65 e-bike). Tallinn ↔ Riga €45 (€55 e-bike). Book 4–6 weeks ahead. Panniers usually included &mdash; confirm waterproof spec.</p>
+      </article>
+
+      <article class="shared-card">
+        <h3><span class="ico" aria-hidden="true">🚆</span> Bikes on transport</h3>
+        <table class="mini-table">
+          <thead><tr><th>Service</th><th>Bike fee</th><th>Watch out</th></tr></thead>
+          <tbody>
+            <tr><td>LTG Link int'l (Vilnius–Riga–Tallinn)</td><td>€10 flat</td><td>Reservation needed; no 1st class</td></tr>
+            <tr><td>LTG Link domestic</td><td>45 % of fare</td><td>Reservation €3–5</td></tr>
+            <tr><td>Vivi (LV)</td><td>Luggage ticket</td><td>Most trains lack racks; 5 bikes/carriage</td></tr>
+            <tr><td>Elron electric (EE)</td><td>FREE Apr–Oct</td><td>Doubled bike spaces on some lines</td></tr>
+            <tr><td>Elron diesel</td><td>50 % of fare, min €1</td><td>4 advance + 10 total per train</td></tr>
+            <tr><td>LuxExpress (bus)</td><td>FREE</td><td><strong>3 bikes max per departure.</strong> Front wheel removed, bike bag required.</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="shared-card">
+        <h3><span class="ico" aria-hidden="true">🎒</span> Essential gear</h3>
+        <ul>
+          <li><strong>Tires:</strong> 35–40 mm minimum for Latvian gravel; 32 mm+ fine for Estonian islands.</li>
+          <li><strong>Rain gear:</strong> essential — Baltic weather changes fast.</li>
+          <li><strong>Repellent:</strong> DEET or picaridin.</li>
+          <li><strong>Offline maps:</strong> OsmAnd or Komoot pre-downloaded.</li>
+          <li><strong>Water:</strong> 2–3 L on rural days (tap water safe everywhere).</li>
+          <li><strong>Sun:</strong> 14+ daylight hours — sunscreen, brimmed cap.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>Research compiled from EuroVelo documentation, commercial tour-operator itineraries, cyclist trip reports, and official tourism boards. May 2026.</p>
+    <p class="meta">Maps: Leaflet + OpenStreetMap. Static site; no tracking.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

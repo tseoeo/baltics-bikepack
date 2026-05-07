@@ -8,9 +8,11 @@ Live: https://tseoeo.github.io/baltics-bikepack/
 
 - `index.html` — single-page shell
 - `css/styles.css` — warm outdoorsy palette (cream paper, forest green, terracotta accent)
-- `js/data.js` — all route data inline (waypoints, day-by-day, logistics)
+- `js/data.js` — all route data inline (waypoints, day-by-day, logistics, transport-segment classifications)
 - `js/app.js` — tab logic + Leaflet rendering
-- `.nojekyll` — disables Jekyll on GitHub Pages so dotfiles & `_underscore_dirs` would deploy if added
+- `routes.json` — pre-fetched OSRM bike geometries cached as static JSON (built once, served forever)
+- `build/fetch-routes.mjs` — Node script that calls public OSRM and rebuilds `routes.json`
+- `.nojekyll` — disables Jekyll on GitHub Pages
 
 ## Routes
 
@@ -31,3 +33,19 @@ No build step, no backend, no tracking.
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
+
+## Rebuild route geometries
+
+`routes.json` is committed to the repo so the live site never hits OSRM at runtime.
+Re-run only when you change waypoints in `data.js`:
+
+```sh
+node build/fetch-routes.mjs
+# polls public OSRM at router.project-osrm.org
+# ~30 seconds (250 ms throttle, ~70 cycle segments)
+```
+
+The script reads `js/data.js` + the `TRANSPORT_SEGMENTS` map, calls
+`/route/v1/cycling/...?overview=full&geometries=geojson` for every cycle
+segment, and writes the merged result. Transport segments (train/bus/ferry)
+are stored as straight 2-point lines so the renderer draws them dashed.

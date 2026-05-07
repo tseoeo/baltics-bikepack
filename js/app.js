@@ -46,6 +46,30 @@
   let activeRouteId = null;
   let leafletMap = null;
 
+  /* OSRM-derived geometries, keyed by `<routeId>.<dayN>.<segIdx>`.
+     Built offline by build/fetch-routes.mjs and shipped as routes.json.
+     Falls back to straight lines (using day.coords pairs) if the file
+     can't be loaded. */
+  let geometryCache = {};
+  let geometryReady = false;
+
+  async function loadGeometry() {
+    try {
+      const resp = await fetch('routes.json', { cache: 'force-cache' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      geometryCache = await resp.json();
+      geometryReady = true;
+    } catch (err) {
+      console.warn('routes.json not available, falling back to straight lines:', err);
+      geometryCache = {};
+      geometryReady = false;
+    }
+  }
+
+  /* Transport-segment color shared across all routes: subdued blue-grey
+     so cycling day-colors stay dominant, but distinct from any route accent. */
+  const TRANSPORT_COLOR = '#5d6e8a';
+
   /* ───────── tab rendering ───────── */
   function renderTabs() {
     const tabsContainer = $('#routeTabs');
@@ -171,15 +195,22 @@
 
   function buildLegend() {
     return el('div', { class: 'map-legend' }, [
-      legendItem('endpoint', 'Start / end'),
+      legendLine('cycle', 'Cycling (real bike route)'),
+      legendLine('transport', 'Train · bus · ferry'),
       legendItem('sleep', 'Overnight'),
       legendItem('poi', 'Point of interest'),
-      legendItem('transport', 'Train · bus · ferry')
+      legendItem('transport-marker', 'Transport stop')
     ]);
   }
   function legendItem(klass, label) {
     return el('span', { class: 'legend-item' }, [
       el('span', { class: 'legend-dot ' + klass, 'aria-hidden': 'true' }),
+      document.createTextNode(label)
+    ]);
+  }
+  function legendLine(klass, label) {
+    return el('span', { class: 'legend-item' }, [
+      el('span', { class: 'legend-line ' + klass, 'aria-hidden': 'true' }),
       document.createTextNode(label)
     ]);
   }
@@ -307,28 +338,64 @@
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
-    // Polyline per day (with day color)
+    // Polylines: one per segment (consecutive coord-pair within a day).
+    // Cycling segments use the OSRM-derived geometry from routes.json
+    // and render solid in the day's color. Transport segments
+    // (train/bus/ferry) render as dashed straight lines in TRANSPORT_COLOR.
     const allLatLngs = [];
-    route.days.forEach((day, idx) => {
+    route.days.forEach((day, dayIdx) => {
       if (!day.coords || day.coords.length < 2) {
         if (day.coords && day.coords.length === 1) allLatLngs.push(day.coords[0]);
         return;
       }
-      const color = route.dayColors[idx] || route.accent;
-      const popupHtml =
-        '<span class="popup-title">Day ' + escapeHtml(day.n) + '</span>' +
-        '<span class="popup-meta">' + escapeHtml(day.from) + ' → ' + escapeHtml(day.to) + '</span>' +
-        (day.km ? escapeHtml(day.km) + ' km' : '');
-      L.polyline(day.coords, {
-        color: color,
-        weight: 5,
-        opacity: 0.85,
-        lineCap: 'round',
-        lineJoin: 'round'
-      })
-        .addTo(map)
-        .bindPopup(popupHtml);
-      allLatLngs.push(...day.coords);
+      const dayColor = route.dayColors[dayIdx] || route.accent;
+
+      for (let segIdx = 0; segIdx < day.coords.length - 1; segIdx++) {
+        const key = route.id + '.' + day.n + '.' + segIdx;
+        const cached = geometryCache[key];
+        const fromCoord = day.coords[segIdx];
+        const toCoord   = day.coords[segIdx + 1];
+
+        let pts, segType;
+        if (cached) {
+          pts = cached.points;
+          segType = cached.type;
+        } else {
+          pts = [fromCoord, toCoord];
+          segType = 'cycle';  // assume cycle when no cache hit
+        }
+
+        const isCycle = segType === 'cycle';
+        const lineColor = isCycle ? dayColor : TRANSPORT_COLOR;
+        const lineOpts = {
+          color: lineColor,
+          weight: isCycle ? 5 : 3.5,
+          opacity: isCycle ? 0.88 : 0.95,
+          lineCap: isCycle ? 'round' : 'butt',
+          lineJoin: 'round'
+        };
+        if (!isCycle) {
+          lineOpts.dashArray = '2 9';  // tight dotted look for transport legs
+        }
+
+        const segLabel =
+          segType === 'cycle' ? 'Cycle' :
+          segType === 'ferry' ? 'Ferry' :
+          segType === 'train' ? 'Train' :
+          segType === 'bus'   ? 'Bus'   : segType;
+
+        const popupHtml =
+          '<span class="popup-title">Day ' + escapeHtml(day.n) +
+            ' &middot; ' + escapeHtml(segLabel) + '</span>' +
+          '<span class="popup-meta">' + escapeHtml(day.from) + ' → ' + escapeHtml(day.to) + '</span>' +
+          (day.km ? escapeHtml(day.km) + ' km total day' : '');
+
+        L.polyline(pts, lineOpts).addTo(map).bindPopup(popupHtml);
+
+        // For map fitBounds we just need the segment endpoints, not every
+        // OSRM detail point — keeps the bounds calculation cheap.
+        allLatLngs.push(fromCoord, toCoord);
+      }
     });
 
     // Markers
@@ -394,8 +461,13 @@
   }
 
   /* ───────── boot ───────── */
-  function boot() {
+  async function boot() {
     renderTabs();
+
+    // Load OSRM-cached geometries before first render so the map
+    // shows real bike routes immediately.
+    await loadGeometry();
+
     const initial =
       (location.hash && window.ROUTES[location.hash.slice(1)] && location.hash.slice(1)) ||
       window.ROUTE_ORDER[0];

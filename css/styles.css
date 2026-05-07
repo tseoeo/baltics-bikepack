@@ -267,8 +267,27 @@ li { margin: .15em 0; }
 }
 .legend-dot.sleep { background: var(--terracotta); }
 .legend-dot.poi { background: var(--sun); }
-.legend-dot.transport { background: #4d6cb3; }
+.legend-dot.transport,
+.legend-dot.transport-marker { background: #5d6e8a; }
 .legend-dot.endpoint { background: var(--forest-deep); }
+
+/* Line legend chips — solid for cycling, dotted for transport */
+.legend-line {
+  display: inline-block;
+  width: 28px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  position: relative;
+  vertical-align: middle;
+}
+.legend-line.cycle { background: var(--accent); }
+.legend-line.transport {
+  background: transparent;
+  border-top: 3px dotted #5d6e8a;
+  height: 0;
+  border-radius: 0;
+}
 
 /* ----- Day cards ----- */
 .section-heading {

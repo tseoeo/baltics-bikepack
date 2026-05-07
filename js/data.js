@@ -722,17 +722,18 @@ window.ROUTES = {
         from: 'Nida',
         to: 'Palanga',
         km: 50,
-        surface: 'Spit bike path + coastal path to Palanga',
+        surface: 'Spit bike path + ferry + coastal path to Palanga',
         elevation: 'Flat',
         sleep: 'Palanga or Klaipėda',
         poi: ['Parnidis Dune sunrise', 'Thomas Mann House', 'Nida Amber Gallery', 'Palanga Pier (470 m)', 'Palanga Amber Museum', 'Birutė Park'],
         notes: ['Alternative: take the speed boat from Nida back to Klaipėda (~2 h), then ride Klaipėda → Palanga (~30 km).'],
         markers: [
           { lat: 55.3028, lng: 21.0081, name: 'Nida', sub: 'Start · Parnidis Dune', type: 'start' },
-          { lat: 55.7033, lng: 21.1443, name: 'Klaipėda', sub: 'Mid-day waypoint · ferry crossing', type: 'ferry' },
+          { lat: 55.7167, lng: 21.1000, name: 'Smiltynė ferry', sub: 'Spit ride ends · 7 min crossing', type: 'ferry' },
+          { lat: 55.7033, lng: 21.1443, name: 'Klaipėda', sub: 'Continue north to Palanga', type: 'transport' },
           { lat: 55.9175, lng: 21.0686, name: 'Palanga', sub: 'Sleep · resort town', type: 'sleep' }
         ],
-        coords: [[55.3028, 21.0081], [55.7033, 21.1443], [55.9175, 21.0686]]
+        coords: [[55.3028, 21.0081], [55.7167, 21.1000], [55.7033, 21.1443], [55.9175, 21.0686]]
       },
       {
         n: 3,
@@ -847,3 +848,40 @@ window.ROUTES = {
     ]
   }
 };
+
+/* Transport segment classifications.
+   Keys are `<routeId>.<dayN>.<segmentIdx>` where segmentIdx is the
+   position in day.coords (0 = first pair, 1 = second pair, etc).
+   Anything not listed here is treated as a cycling segment and
+   gets a real OSRM bike geometry. Listed segments stay as straight
+   dashed lines visually distinct from cycling. */
+window.TRANSPORT_SEGMENTS = {
+  // Option A — Klaipėda → Riga
+  'A.0.0': 'ferry',   // Klaipėda → Smiltynė
+  'A.7.1': 'train',   // Tukums → Riga (Vivi rail shortcut)
+
+  // Option B1 — Saaremaa Loop
+  'B1.1.0': 'ferry',  // Virtsu → Kuivastu
+  'B1.6.2': 'ferry',  // Kuivastu → Virtsu
+
+  // Option B2 — Saaremaa + Hiiumaa
+  'B2.1.0': 'ferry',  // Virtsu → Kuivastu
+  'B2.5.0': 'ferry',  // Triigi → Sõru (inter-island)
+  'B2.7.1': 'ferry',  // Heltermaa → Rohuküla
+
+  // Option C1 — Capital Sampler
+  'C1.2.0': 'train',  // Vilnius → Klaipėda (LTG Link)
+  'C1.2.1': 'ferry',  // Klaipėda → Smiltynė
+  'C1.4.0': 'train',  // Klaipėda → Riga (bus or train)
+  'C1.4.3': 'train',  // Jūrmala/Majori → Riga (commuter back)
+  'C1.5.0': 'train',  // Riga → Tallinn
+  'C1.7.2': 'train',  // Rakvere → Tallinn
+
+  // Option C2 — Coastal Rider
+  'C2.1.0': 'ferry',  // Klaipėda → Smiltynė
+  'C2.2.1': 'ferry',  // Smiltynė → Klaipėda (return crossing)
+  'C2.5.0': 'bus',    // Kuldīga → Riga
+  'C2.5.1': 'train',  // Riga → Tallinn
+  'C2.8.1': 'train'   // Rakvere → Tallinn
+};
+
